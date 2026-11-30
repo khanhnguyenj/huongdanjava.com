@@ -1,0 +1,5 @@
+CREATE TABLE students
+(
+    ID   INT PRIMARY KEY,
+    name VARCHAR(250) NOT NULL
+);
