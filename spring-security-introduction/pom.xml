@@ -11,14 +11,14 @@
   <version>1.0-SNAPSHOT</version>
 
   <properties>
-    <maven.compiler.source>21</maven.compiler.source>
-    <maven.compiler.target>21</maven.compiler.target>
+    <maven.compiler.source>25</maven.compiler.source>
+    <maven.compiler.target>25</maven.compiler.target>
 
-    <org.springframework-version>6.2.2</org.springframework-version>
-    <org.slf4j-version>2.0.16</org.slf4j-version>
-    <org.junit-version>5.11.4</org.junit-version>
+    <org.springframework-version>7.1.0</org.springframework-version>
+    <org.slf4j-version>2.0.20</org.slf4j-version>
+    <org.junit-version>6.1.2</org.junit-version>
     <jakarta.servlet-api-version>6.1.0</jakarta.servlet-api-version>
-    <org.springframework.security-version>6.4.2</org.springframework.security-version>
+    <org.springframework.security-version>7.2.0</org.springframework.security-version>
   </properties>
   <dependencies>
     <!-- Spring -->
@@ -103,7 +103,7 @@
       <plugin>
         <groupId>org.eclipse.jetty</groupId>
         <artifactId>jetty-maven-plugin</artifactId>
-        <version>11.0.24</version>
+        <version>11.0.26</version>
       </plugin>
     </plugins>
   </build>
