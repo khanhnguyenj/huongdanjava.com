@@ -1,0 +1,14 @@
+spring:
+  application:
+    name: spring-ai-starter-mcp-server-streamable-http-protocol-example
+
+  ai:
+    mcp:
+      server:
+        protocol: stateless
+        version: 2.0.0
+        name: Huong Dan Java
+        streamable-http:
+          mcp-endpoint: /huongdanjava
+#          max-sessions: 10000
+#          session-idle-timeout: 30m
