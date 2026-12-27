@@ -2,17 +2,20 @@
   xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
   xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
   <modelVersion>4.0.0</modelVersion>
-  <groupId>com.huongdanjava</groupId>
+  <groupId>com.huongdanjava.springwebmvc</groupId>
   <artifactId>spring-mvc-webapplicationinitializer</artifactId>
   <version>0.0.1-SNAPSHOT</version>
   <packaging>war</packaging>
 
   <properties>
-    <maven.compiler.target>21</maven.compiler.target>
-    <maven.compiler.source>21</maven.compiler.source>
+    <maven.compiler.target>25</maven.compiler.target>
+    <maven.compiler.source>25</maven.compiler.source>
 
-    <org.springframework-version>6.2.2</org.springframework-version>
+    <org.springframework-version>7.1.1</org.springframework-version>
     <jakarta.servlet-api-version>6.1.0</jakarta.servlet-api-version>
+
+    <jakarta.servlet.jsp.jstl-version>3.0.2</jakarta.servlet.jsp.jstl-version>
+    <org.glassfish.web.jsp.jstl-version>3.0.1</org.glassfish.web.jsp.jstl-version>
   </properties>
 
   <dependencies>
@@ -22,12 +25,30 @@
       <version>${org.springframework-version}</version>
     </dependency>
 
+    <dependency>
+      <groupId>org.slf4j</groupId>
+      <artifactId>slf4j-api</artifactId>
+      <version>2.0.20</version>
+    </dependency>
+
     <!-- Servlet -->
     <dependency>
       <groupId>jakarta.servlet</groupId>
       <artifactId>jakarta.servlet-api</artifactId>
       <version>${jakarta.servlet-api-version}</version>
       <scope>provided</scope>
+    </dependency>
+
+    <!-- JSTL -->
+    <dependency>
+      <groupId>jakarta.servlet.jsp.jstl</groupId>
+      <artifactId>jakarta.servlet.jsp.jstl-api</artifactId>
+      <version>${jakarta.servlet.jsp.jstl-version}</version>
+    </dependency>
+    <dependency> <!-- JSTL Implementation -->
+      <groupId>org.glassfish.web</groupId>
+      <artifactId>jakarta.servlet.jsp.jstl</artifactId>
+      <version>${org.glassfish.web.jsp.jstl-version}</version>
     </dependency>
   </dependencies>
 
@@ -36,7 +57,7 @@
       <plugin>
         <groupId>org.eclipse.jetty</groupId>
         <artifactId>jetty-maven-plugin</artifactId>
-        <version>11.0.24</version>
+        <version>11.0.26</version>
       </plugin>
     </plugins>
   </build>

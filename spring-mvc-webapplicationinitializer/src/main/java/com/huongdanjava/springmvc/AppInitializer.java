@@ -1,26 +1,28 @@
 package com.huongdanjava.springmvc;
 
+import jakarta.servlet.ServletContext;
+import jakarta.servlet.ServletRegistration;
 import org.springframework.web.WebApplicationInitializer;
 import org.springframework.web.context.ContextLoaderListener;
 import org.springframework.web.context.support.AnnotationConfigWebApplicationContext;
-import org.springframework.web.context.support.GenericWebApplicationContext;
 import org.springframework.web.servlet.DispatcherServlet;
-
-import jakarta.servlet.ServletContext;
-import jakarta.servlet.ServletException;
-import jakarta.servlet.ServletRegistration;
 
 public class AppInitializer implements WebApplicationInitializer {
 
   @Override
-  public void onStartup(ServletContext sc) throws ServletException {
-    AnnotationConfigWebApplicationContext root = new AnnotationConfigWebApplicationContext();
-    root.scan("com.huongdanjava.springmvc");
+  public void onStartup(ServletContext servletContext) {
+    AnnotationConfigWebApplicationContext rootContext = new AnnotationConfigWebApplicationContext();
+    rootContext.register(RootConfiguration.class);
 
-    sc.addListener(new ContextLoaderListener(root));
+    servletContext.addListener(new ContextLoaderListener(rootContext));
 
-    ServletRegistration.Dynamic appServlet = sc.addServlet("appServlet",
-        new DispatcherServlet(new GenericWebApplicationContext()));
+    AnnotationConfigWebApplicationContext webApplicationContext =
+        new AnnotationConfigWebApplicationContext();
+    webApplicationContext.register(WebMvcConfiguration.class);
+    DispatcherServlet dispatcherServlet = new DispatcherServlet(webApplicationContext);
+
+    ServletRegistration.Dynamic appServlet =
+        servletContext.addServlet("appServlet", dispatcherServlet);
     appServlet.setLoadOnStartup(1);
     appServlet.addMapping("/");
   }
